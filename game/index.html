@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberlight — Survive the Night</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <div id="hud">
+    <div id="hud-top">
+      <div id="day-box">
+        <div id="clock">
+          <div id="clock-hand"></div>
+          <div id="clock-dot"></div>
+        </div>
+        <div>
+          <div id="day-label">Day 1 of 3</div>
+          <div id="phase-label">Day</div>
+        </div>
+      </div>
+      <div id="meters">
+        <div class="meter">
+          <span class="meter-label">❤ Health</span>
+          <div class="bar"><div id="health-fill" class="fill health"></div></div>
+          <span id="health-text" class="meter-num">100</span>
+        </div>
+        <div class="meter">
+          <span class="meter-label">🍗 Hunger</span>
+          <div class="bar"><div id="hunger-fill" class="fill hunger"></div></div>
+          <span id="hunger-text" class="meter-num">100</span>
+        </div>
+      </div>
+      <div id="inventory">
+        <span class="chip">🪵 <b id="inv-wood">0</b></span>
+        <span class="chip">🪨 <b id="inv-stone">0</b></span>
+        <span class="chip">🫐 <b id="inv-berries">0</b></span>
+      </div>
+    </div>
+    <div id="toast"></div>
+    <div id="actions">
+      <button id="btn-fire" type="button">🔥 Campfire <small>[1] · <span id="fire-cost"></span></small></button>
+      <button id="btn-wall" type="button">🪵 Stake wall <small>[2] · <span id="wall-cost"></span></small></button>
+      <button id="btn-eat" type="button">🫐 Eat berry <small>[Q] · +25 food</small></button>
+      <button id="btn-mute" type="button">🔊 Sound</button>
+    </div>
+    <div id="hint">WASD move · Click a tree, rock or bush to gather · Space throws a stone · Stay in the firelight at night</div>
+  </div>
+
+  <div id="title-screen" class="screen">
+    <div class="panel">
+      <h1>🔥 EMBERLIGHT</h1>
+      <p class="tagline">Gather by day. Survive the wolves by firelight. Last 3 nights.</p>
+      <ul>
+        <li>🪵 <b>Chop wood</b> from pines, <b>pick stone</b> from rocks, <b>gather berries</b> from bushes — click them or press E.</li>
+        <li>🔥 Build a <b>campfire</b> [1] before dusk — its light is the only ground wolves will not cross, and wounds mend beside it.</li>
+        <li>🪵 Raise <b>stake walls</b> [2] to slow the pack. <b>Throw stones</b> [Space] to drive wolves off — two hits sends one fleeing.</li>
+        <li>🫐 Eat berries [Q] when hunger falls. An empty stomach eats your health.</li>
+        <li>🌙 Survive until the dawn of day 4 to win.</li>
+      </ul>
+      <button id="btn-start" type="button">▶ Start surviving</button>
+    </div>
+  </div>
+
+  <div id="over-screen" class="screen hidden">
+    <div class="panel">
+      <h1>☠ The night took you</h1>
+      <p class="tagline">The clearing keeps your campfire burning without you.</p>
+      <p id="over-stats"></p>
+      <button id="btn-again" type="button">↻ Try again</button>
+    </div>
+  </div>
+
+  <div id="win-screen" class="screen hidden">
+    <div class="panel">
+      <h1>🌅 You survived 3 nights!</h1>
+      <p class="tagline">Dawn breaks over the clearing. The wolves are gone, the fire still burns, and you are still here.</p>
+      <p id="win-stats"></p>
+      <button id="btn-again-win" type="button">↻ Play again</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
